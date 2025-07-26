@@ -1,0 +1,67 @@
+## 项目概述
+这是一个基于Django的事件管理系统项目，已经配置好了基本的开发环境。
+
+## 环境要求
+- Python 3.x
+- Django (已安装在虚拟环境中)
+- SQLite (Django默认数据库)
+## 项目结构
+```
+c:\.......\159333 Event Management\
+├── db.sqlite3              # SQLite数据库文件
+├── event_management\        # Django项目主目录
+│   ├── __init__.py
+│   ├── settings.py         # 项目设置
+│   ├── urls.py             # URL路由配置
+│   ├── wsgi.py             # WSGI配置
+│   └── asgi.py             # ASGI配置
+├── manage.py               # Django管理脚本
+├── requirements.txt        # 项目依赖
+└── venv\                   # 虚拟环境目录
+```
+## 启动步骤
+### 1. 激活虚拟环境
+在项目根目录下打开命令提示符，运行：
+
+```
+venv\Scripts\activate
+```
+激活成功后，命令提示符前会显示 (venv) 标识。
+
+### 2. 安装依赖（如果需要）
+如果是首次在新环境中运行，可以通过requirements.txt安装依赖：
+
+```
+pip install -r requirements.txt
+```
+
+### 5. 启动开发服务器
+运行开发服务器：
+
+```
+python manage.py runserver
+```
+### 6. 访问应用
+在浏览器中访问：
+
+- 主页 : http://127.0.0.1:8000/
+- 管理后台 : http://127.0.0.1:8000/admin/ (需要超级用户账号)
+
+
+## 停止服务
+- 在命令提示符中按 Ctrl + C 停止开发服务器
+- 输入 deactivate 退出虚拟环境
+## 常见问题
+1. 1.
+   虚拟环境激活失败
+   
+   - 确保在项目根目录下运行激活命令
+   - 检查venv文件夹是否存在
+2. 2.
+   端口被占用
+   
+   - 使用其他端口： python manage.py runserver 8001
+3. 3.
+   数据库错误
+   
+   - 运行 python manage.py migrate 进行数据库迁移
