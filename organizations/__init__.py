@@ -1,0 +1,1 @@
+# Organizations application initialization file

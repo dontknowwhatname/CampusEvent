@@ -1,0 +1,98 @@
+c:\GitWork\159333 Event Management\
+├── static\                           # 项目级静态文件
+│   ├── css\                         # 全局CSS文件
+│   ├── js\                          # 全局JavaScript文件
+│   ├── images\                      # 全局图片资源
+│   └── fonts\                       # 字体文件
+├── templates\                       # 项目级模板
+│   └── partials\                    # 可复用的模板片段
+├── events\
+│   ├── static\events\              # Events应用专用静态文件
+│   │   ├── css\
+│   │   ├── js\
+│   │   └── images\
+│   └── templates\events\           # Events应用专用模板
+├── users\
+│   ├── static\users\               # Users应用专用静态文件
+│   │   ├── css\
+│   │   ├── js\
+│   │   └── images\
+│   └── templates\users\            # Users应用专用模板
+└── organizations\
+    ├── static\organizations\       # Organizations应用专用静态文件
+    │   ├── css\
+    │   ├── js\
+    │   └── images\
+    └── templates\organizations\    # Organizations应用专用模板
+
+
+- 全局文件 ：放在项目级的 static/ 和 templates/ 目录中
+- 应用特定文件 ：放在对应应用的 static/应用名/ 和 templates/应用名/ 目录中
+- 共享组件 ：放在 templates/partials/ 目录中
+
+## 🎯 具体页面放置位置指南
+### 1. 全局页面和资源
+放置位置： c:\GitWork\159333 Event Management\
+ 模板文件 (HTML)
+- 基础模板 : templates\base.html
+- 首页 : templates\index.html
+- 错误页面 : templates\404.html , templates\500.html
+- 通用组件 : templates\partials\header.html , templates\partials\footer.html , templates\partials\navbar.html 静态资源
+- 全局CSS : static\css\main.css , static\css\bootstrap.min.css
+- 全局JavaScript : static\js\main.js , static\js\jquery.min.js
+- 网站图标 : static\images\logo.png , static\images\favicon.ico
+- 字体文件 : static\fonts\custom-font.woff2
+### 2. 事件管理相关页面
+放置位置： c:\GitWork\159333 Event Management\events\
+ 模板文件
+- 事件列表页 : templates\events\event_list.html
+- 事件详情页 : templates\events\event_detail.html
+- 创建事件页 : templates\events\create_event.html
+- 编辑事件页 : templates\events\edit_event.html
+- 事件报名页 : templates\events\register_event.html
+- 我的事件页 : templates\events\my_events.html 静态资源
+- 事件专用CSS : static\events\css\events.css
+- 事件交互JS : static\events\js\event_management.js
+- 事件相关图片 : static\events\images\event-placeholder.jpg
+### 3. 用户管理相关页面
+放置位置： c:\GitWork\159333 Event Management\users\
+ 模板文件
+- 用户注册页 : templates\users\register.html
+- 用户登录页 : templates\users\login.html
+- 用户资料页 : templates\users\profile.html
+- 编辑资料页 : templates\users\edit_profile.html
+- 密码重置页 : templates\users\reset_password.html
+- 用户仪表板 : templates\users\dashboard.html 静态资源
+- 用户界面CSS : static\users\css\user_interface.css
+- 用户交互JS : static\users\js\user_actions.js
+- 用户头像 : static\users\images\default-avatar.png
+### 4. 组织管理相关页面
+放置位置： c:\GitWork\159333 Event Management\organizations\
+ 模板文件
+- 组织列表页 : templates\organizations\organization_list.html
+- 组织详情页 : templates\organizations\organization_detail.html
+- 创建组织页 : templates\organizations\create_organization.html
+- 组织管理页 : templates\organizations\manage_organization.html
+- 组织成员页 : templates\organizations\members.html 静态资源
+- 组织界面CSS : static\organizations\css\organization.css
+- 组织管理JS : static\organizations\js\org_management.js
+- 组织图标 : static\organizations\images\org-default.png
+## 📋 文件放置规则总结
+### ✅ 全局文件
+- 放在项目级的 static/ 和 templates/ 目录中
+- 适用于整个网站的通用样式、脚本和模板
+### ✅ 应用特定文件
+- 放在对应应用的 static/应用名/ 和 templates/应用名/ 目录中
+- 只在特定功能模块中使用的文件
+### ✅ 共享组件
+- 放在 templates/partials/ 目录中
+- 可在多个页面中复用的模板片段
+## 🚀 开发建议
+1. 1.
+   命名规范 : 使用有意义的文件名，如 event_list.html 而不是 list.html
+2. 2.
+   目录组织 : 按功能模块分类，保持目录结构清晰
+3. 3.
+   资源优化 : 将通用资源放在全局目录，特定资源放在对应应用目录
+4. 4.
+   版本管理 : 建议为CSS和JS文件添加版本号或时间戳
