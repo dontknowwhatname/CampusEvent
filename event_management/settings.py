@@ -58,7 +58,7 @@ ROOT_URLCONF = 'event_management.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -82,7 +82,7 @@ DATABASES = {
         'NAME': 'campus_events_db',
         'USER': 'postgres',
         'PASSWORD': '12345',  # 确认树莓派上的密码
-        'HOST': '10.0.0.33',  # 树莓派IP地址
+        'HOST': '10.0.0.33',  # 树莓派IP地址 在家 10.0.0.33 在学校 10.1.237.243
         'PORT': '5432',
         'OPTIONS': {
             'client_encoding': 'UTF8',
@@ -126,6 +126,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

@@ -6,7 +6,7 @@ os.environ['PGCLIENTENCODING'] = 'UTF8'
 
 try:
     conn = psycopg2.connect(
-        host="10.0.0.33",  # 树莓派IP地址
+        host="10.1.237.243",  # 树莓派IP地址10.0.0.33
         database="campus_events_db",
         user="postgres",
         password="12345",  # 确认树莓派上的密码

@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Campus Event Platform</title>
+  <link rel="stylesheet" href="{% static 'users/css/login.css' %}">
+</head>
+<body>
+
+  <div class="form-container">
+    <form id="login-form">
+      <h2>Login</h2>
+
+      <div class="form-group">
+        <label for="email">Campus Email *</label>
+        <input type="email" name="email" id="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password *</label>
+        <input type="password" name="password" id="password" required>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script src="{% static 'js/login.js' %}"></script>
+</body>
+</html>
