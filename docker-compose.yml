@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token eyJhIjoiNTk1OGQwZTA1YTFjODZiNjQ0OWM4ZjEzODg1N2ZhYmYiLCJ0IjoiMTQ3YmU3ZDktNGYyZi00NjdhLWE3MGItNDBlOWFiZDBiNmYzIiwicyI6Ik0yVmxZakE0T1RNdE5EVXlZaTAwWkdJNExXRTNPV1V0TnpJMk0yRTFPVFJoTW1VdyJ9
+    networks:
+      - event_network
+
+  web:
+    build: .
+    image: event-web-app
+    container_name: event_web_container
+    restart: unless-stopped
+    expose:
+      - "8000"
+    volumes:
+      - ./static:/app/static  # 添加静态文件挂载
+      - static_volume:/app/staticfiles  # 添加静态文件卷
+    environment:
+      - DJANGO_SETTINGS_MODULE=event_management.settings.prod
+      - DB_NAME=campus_events_db
+      - DB_USER=postgres
+      - DB_PASSWORD=12345
+      - DB_HOST=10.0.0.33
+      - DB_PORT=5432
+    networks:
+      - event_network
+
+networks:
+  event_network:
+    driver: bridge
+
+volumes:
+  static_volume:  # 定义静态文件卷
